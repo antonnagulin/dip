@@ -1,0 +1,131 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #f5f7fa;
+    color: #1f2937;
+}
+
+.auth-container {
+    width: 320px;
+    margin: 80px auto;
+    padding: 24px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+}
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.auth-form input,
+.auth-form button {
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #d1d5db;
+}
+
+.auth-form button {
+    background: #2563eb;
+    color: #ffffff;
+    border: none;
+    cursor: pointer;
+}
+
+.guest-link {
+    display: inline-block;
+    margin-top: 12px;
+}
+
+.error-text {
+    color: #dc2626;
+}
+
+.top-panel {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 24px;
+    background: #111827;
+    color: #ffffff;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.user-info a {
+    color: #ffffff;
+}
+
+.role-nav {
+    padding: 12px 24px;
+    background: #e5e7eb;
+    display: flex;
+    gap: 18px;
+}
+
+.products-list,
+.orders-list,
+.admin-section {
+    padding: 20px 24px;
+}
+
+.product-card,
+.order-card {
+    display: flex;
+    gap: 20px;
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 14px;
+}
+
+.photo-area {
+    width: 120px;
+    min-width: 120px;
+}
+
+.photo-area img {
+    width: 100%;
+    border-radius: 8px;
+}
+
+.placeholder {
+    width: 120px;
+    height: 120px;
+    border: 1px dashed #9ca3af;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #6b7280;
+}
+
+.content-area h3 {
+    margin-top: 0;
+}
+
+.old-price {
+    color: #dc2626;
+    text-decoration: line-through;
+    margin-right: 10px;
+}
+
+.new-price {
+    color: #111827;
+    font-weight: 700;
+}
+
+.big-discount {
+    background: #2e8b57;
+    color: #ffffff;
+}
+
+.no-stock {
+    background: #b3e5fc;
+}

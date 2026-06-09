@@ -1,0 +1,86 @@
+@startuml
+hide circle
+skinparam linetype ortho
+
+entity "roles" as roles {
+  * role_id : int <<PK>>
+  --
+  role_name : varchar <<UK>>
+}
+
+entity "users" as users {
+  * user_id : int <<PK>>
+  --
+  login : varchar <<UK>>
+  password_hash : varchar
+  full_name : varchar
+  role_id : int <<FK>>
+}
+
+entity "categories" as categories {
+  * category_id : int <<PK>>
+  --
+  category_name : varchar <<UK>>
+}
+
+entity "manufacturers" as manufacturers {
+  * manufacturer_id : int <<PK>>
+  --
+  manufacturer_name : varchar <<UK>>
+}
+
+entity "suppliers" as suppliers {
+  * supplier_id : int <<PK>>
+  --
+  supplier_name : varchar <<UK>>
+}
+
+entity "units" as units {
+  * unit_id : int <<PK>>
+  --
+  unit_name : varchar <<UK>>
+}
+
+entity "products" as products {
+  * product_id : int <<PK>>
+  --
+  category_id : int <<FK>>
+  manufacturer_id : int <<FK>>
+  supplier_id : int <<FK>>
+  unit_id : int <<FK>>
+  product_name : varchar
+  description : text
+  price : decimal
+  discount : int
+  image_path : varchar
+  stock_quantity : int
+}
+
+entity "orders" as orders {
+  * order_id : int <<PK>>
+  --
+  customer_id : int <<FK>>
+  manager_id : int <<FK>>
+  created_at : timestamp
+}
+
+entity "order_items" as order_items {
+  * order_item_id : int <<PK>>
+  --
+  order_id : int <<FK>>
+  product_id : int <<FK>>
+  quantity : int
+  unit_price : decimal
+}
+
+roles ||--o{ users
+categories ||--o{ products
+manufacturers ||--o{ products
+suppliers ||--o{ products
+units ||--o{ products
+users ||--o{ orders : customer_id
+users ||--o{ orders : manager_id
+orders ||--o{ order_items
+products ||--o{ order_items
+
+@enduml

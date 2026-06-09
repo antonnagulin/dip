@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>ER-диаграмма Sport Store</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 24px; color: #111; }
+    h1 { font-size: 20px; margin-bottom: 8px; }
+    p { font-size: 12px; color: #444; margin-bottom: 20px; }
+    svg { width: 100%; max-width: 1100px; height: auto; border: 1px solid #ddd; background: #fff; }
+    .entity { fill: #f8fafc; stroke: #334155; stroke-width: 1.2; }
+    .title { fill: #1e293b; font-weight: bold; font-size: 13px; }
+    .field { fill: #334155; font-size: 11px; }
+    .line { stroke: #64748b; stroke-width: 1.2; fill: none; }
+    .card { font-size: 10px; fill: #475569; }
+  </style>
+</head>
+<body>
+  <h1>ER-диаграмма базы данных «Sport Store»</h1>
+  <p>Таблицы, атрибуты, первичные (PK) и внешние (FK) ключи, связи</p>
+  <svg viewBox="0 0 1100 720" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+        <path d="M0,0 L6,3 L0,6 Z" fill="#64748b"/>
+      </marker>
+    </defs>
+
+    <rect class="entity" x="40" y="40" width="150" height="70"/>
+    <text class="title" x="55" y="62">roles</text>
+    <text class="field" x="55" y="80">PK role_id</text>
+    <text class="field" x="55" y="96">UK role_name</text>
+
+    <rect class="entity" x="40" y="180" width="170" height="100"/>
+    <text class="title" x="55" y="202">users</text>
+    <text class="field" x="55" y="220">PK user_id</text>
+    <text class="field" x="55" y="236">UK login</text>
+    <text class="field" x="55" y="252">password_hash, full_name</text>
+    <text class="field" x="55" y="268">FK role_id → roles</text>
+
+    <rect class="entity" x="280" y="40" width="170" height="70"/>
+    <text class="title" x="295" y="62">categories</text>
+    <text class="field" x="295" y="80">PK category_id</text>
+    <text class="field" x="295" y="96">UK category_name</text>
+
+    <rect class="entity" x="280" y="140" width="190" height="70"/>
+    <text class="title" x="295" y="162">manufacturers</text>
+    <text class="field" x="295" y="180">PK manufacturer_id</text>
+    <text class="field" x="295" y="196">UK manufacturer_name</text>
+
+    <rect class="entity" x="280" y="240" width="170" height="70"/>
+    <text class="title" x="295" y="262">suppliers</text>
+    <text class="field" x="295" y="280">PK supplier_id</text>
+    <text class="field" x="295" y="296">UK supplier_name</text>
+
+    <rect class="entity" x="280" y="340" width="150" height="70"/>
+    <text class="title" x="295" y="362">units</text>
+    <text class="field" x="295" y="380">PK unit_id</text>
+    <text class="field" x="295" y="396">UK unit_name</text>
+
+    <rect class="entity" x="520" y="120" width="220" height="150"/>
+    <text class="title" x="535" y="142">products</text>
+    <text class="field" x="535" y="160">PK product_id</text>
+    <text class="field" x="535" y="176">FK category_id, manufacturer_id</text>
+    <text class="field" x="535" y="192">FK supplier_id, unit_id</text>
+    <text class="field" x="535" y="208">product_name, description</text>
+    <text class="field" x="535" y="224">price, discount, image_path</text>
+    <text class="field" x="535" y="240">stock_quantity</text>
+
+    <rect class="entity" x="820" y="40" width="200" height="90"/>
+    <text class="title" x="835" y="62">orders</text>
+    <text class="field" x="835" y="80">PK order_id</text>
+    <text class="field" x="835" y="96">FK customer_id → users</text>
+    <text class="field" x="835" y="112">FK manager_id → users</text>
+    <text class="field" x="835" y="128">created_at</text>
+
+    <rect class="entity" x="820" y="180" width="220" height="100"/>
+    <text class="title" x="835" y="202">order_items</text>
+    <text class="field" x="835" y="220">PK order_item_id</text>
+    <text class="field" x="835" y="236">FK order_id → orders</text>
+    <text class="field" x="835" y="252">FK product_id → products</text>
+    <text class="field" x="835" y="268">quantity, unit_price</text>
+
+    <line class="line" x1="115" y1="110" x2="115" y2="180" marker-end="url(#arrow)"/>
+    <text class="card" x="122" y="150">1:N</text>
+
+    <line class="line" x1="365" y1="110" x2="560" y2="150" marker-end="url(#arrow)"/>
+    <line class="line" x1="375" y1="175" x2="560" y2="170" marker-end="url(#arrow)"/>
+    <line class="line" x1="365" y1="275" x2="560" y2="190" marker-end="url(#arrow)"/>
+    <line class="line" x1="355" y1="375" x2="560" y2="210" marker-end="url(#arrow)"/>
+
+    <line class="line" x1="210" y1="230" x2="820" y2="70" marker-end="url(#arrow)"/>
+    <line class="line" x1="210" y1="250" x2="820" y2="85" marker-end="url(#arrow)"/>
+
+    <line class="line" x1="740" y1="200" x2="820" y2="230" marker-end="url(#arrow)"/>
+    <line class="line" x1="920" y1="130" x2="920" y2="180" marker-end="url(#arrow)"/>
+    <line class="line" x1="740" y1="230" x2="820" y2="230" marker-end="url(#arrow)"/>
+  </svg>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Список заказов</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <header class="top-panel">
+        <h1>Заказы</h1>
+        <div class="user-info">
+            <span>{{ user_full_name }}</span>
+            <a href="/logout">Выход</a>
+        </div>
+    </header>
+    <nav class="role-nav">
+        <a href="/products">Товары</a>
+        <a href="/orders">Заказы</a>
+        {% if role_name == "admin" %}
+            <a href="/admin">Администрирование</a>
+        {% endif %}
+    </nav>
+    <section class="orders-list">
+        {% for order in orders %}
+            <article class="order-card">
+                <h3>Заказ №{{ order.order_id }}</h3>
+                <p>Клиент: {{ order.customer.full_name }}</p>
+                <p>Менеджер: {{ order.manager.full_name if order.manager else "Не назначен" }}</p>
+                <p>Дата: {{ order.created_at }}</p>
+                <p>Позиции: {{ order.items|length }}</p>
+            </article>
+        {% endfor %}
+    </section>
+</body>
+</html>

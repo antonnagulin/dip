@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>ER-диаграмма (PlantUML) Sport Store</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 24px; }
+    h1 { font-size: 20px; }
+    p { font-size: 12px; color: #444; }
+    svg { width: 100%; max-width: 1100px; border: 1px solid #ddd; background: #fff; }
+    .entity { fill: #ffffcc; stroke: #000; stroke-width: 1; }
+    .title { font-weight: bold; font-size: 12px; fill: #000; }
+    .field { font-size: 11px; fill: #000; }
+    .line { stroke: #000; stroke-width: 1; fill: none; }
+  </style>
+</head>
+<body>
+  <h1>ER-диаграмма (PlantUML-нотация)</h1>
+  <p>Источник: docs/diagrams/er_plantuml.puml</p>
+  <svg viewBox="0 0 1100 700" xmlns="http://www.w3.org/2000/svg">
+    <rect class="entity" x="30" y="30" width="140" height="55"/><text class="title" x="45" y="50">roles</text><text class="field" x="45" y="68">* role_id PK</text>
+    <rect class="entity" x="30" y="130" width="160" height="85"/><text class="title" x="45" y="150">users</text><text class="field" x="45" y="168">* user_id PK</text><text class="field" x="45" y="184">role_id FK</text>
+    <rect class="entity" x="250" y="30" width="160" height="55"/><text class="title" x="265" y="50">categories</text>
+    <rect class="entity" x="250" y="110" width="180" height="55"/><text class="title" x="265" y="130">manufacturers</text>
+    <rect class="entity" x="250" y="190" width="150" height="55"/><text class="title" x="265" y="210">suppliers</text>
+    <rect class="entity" x="250" y="270" width="130" height="55"/><text class="title" x="265" y="290">units</text>
+    <rect class="entity" x="480" y="120" width="210" height="120"/><text class="title" x="495" y="140">products</text><text class="field" x="495" y="158">* product_id PK</text><text class="field" x="495" y="174">FK: category, manufacturer</text><text class="field" x="495" y="190">FK: supplier, unit</text>
+    <rect class="entity" x="760" y="30" width="180" height="75"/><text class="title" x="775" y="50">orders</text><text class="field" x="775" y="68">customer_id, manager_id FK</text>
+    <rect class="entity" x="760" y="150" width="200" height="85"/><text class="title" x="775" y="170">order_items</text><text class="field" x="775" y="188">order_id, product_id FK</text>
+    <line class="line" x1="100" y1="85" x2="100" y2="130"/>
+    <line class="line" x1="330" y1="85" x2="520" y2="140"/>
+    <line class="line" x1="340" y1="140" x2="520" y2="155"/>
+    <line class="line" x1="325" y1="220" x2="520" y2="170"/>
+    <line class="line" x1="315" y1="300" x2="520" y2="185"/>
+    <line class="line" x1="190" y1="180" x2="760" y2="60"/>
+    <line class="line" x1="690" y1="195" x2="760" y2="195"/>
+    <line class="line" x1="850" y1="105" x2="850" y2="150"/>
+    <line class="line" x1="690" y1="210" x2="760" y2="210"/>
+  </svg>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Список товаров</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <header class="top-panel">
+        <h1>Список товаров</h1>
+        <div class="user-info">
+            <span>{{ user_full_name }}</span>
+            <a href="/logout">Выход</a>
+        </div>
+    </header>
+
+    <nav class="role-nav">
+        <a href="/products">Товары</a>
+        {% if role_name in ["manager", "admin"] %}
+            <a href="/orders">Заказы</a>
+        {% endif %}
+        {% if role_name == "admin" %}
+            <a href="/admin">Администрирование</a>
+        {% endif %}
+    </nav>
+
+    <section class="products-list">
+        {% for product in products %}
+            {% set discounted_price = (product.price * (100 - product.discount) / 100) %}
+            <article class="product-card {% if product.stock_quantity == 0 %}no-stock{% elif product.discount > 15 %}big-discount{% endif %}">
+                <div class="photo-area">
+                    {% if product.image_path %}
+                        <img src="{{ product.image_path }}" alt="{{ product.product_name }}">
+                    {% else %}
+                        <div class="placeholder">picture.png</div>
+                    {% endif %}
+                </div>
+                <div class="content-area">
+                    <h3>{{ product.category.category_name }} | {{ product.product_name }}</h3>
+                    <p><strong>Описание товара:</strong> {{ product.description }}</p>
+                    <p><strong>Производитель:</strong> {{ product.manufacturer.manufacturer_name }}</p>
+                    <p><strong>Поставщик:</strong> {{ product.supplier.supplier_name }}</p>
+                    <p><strong>Единица измерения:</strong> {{ product.unit.unit_name }}</p>
+                    <p><strong>Количество на складе:</strong> {{ product.stock_quantity }}</p>
+                    <p><strong>Скидка:</strong> {{ product.discount }}%</p>
+                    <p class="price-row">
+                        {% if product.discount > 0 %}
+                            <span class="old-price">{{ product.price }} ₽</span>
+                            <span class="new-price">{{ "%.2f"|format(discounted_price) }} ₽</span>
+                        {% else %}
+                            <span class="new-price">{{ product.price }} ₽</span>
+                        {% endif %}
+                    </p>
+                </div>
+            </article>
+        {% endfor %}
+    </section>
+</body>
+</html>
