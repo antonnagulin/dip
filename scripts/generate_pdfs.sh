@@ -18,8 +18,8 @@ render_pdf() {
     "file://${html_file}"
 }
 
-render_pdf "${PDF_DIR}/er_diagram.html" "${PDF_DIR}/er_diagram.pdf"
-render_pdf "${PDF_DIR}/algorithm_flowchart.html" "${PDF_DIR}/algorithm_flowchart.pdf"
-render_pdf "${PDF_DIR}/er_plantuml.html" "${PDF_DIR}/er_plantuml.pdf"
+render_pdf "${PDF_DIR}/er_diagram.html" "${PDF_DIR}/ER-диаграмма.pdf"
+render_pdf "${PDF_DIR}/algorithm_flowchart.html" "${PDF_DIR}/Блок-схема алгоритма.pdf"
+render_pdf "${PDF_DIR}/er_plantuml.html" "${PDF_DIR}/ER-диаграмма (UML).pdf"
 
 echo "PDF files generated in ${PDF_DIR}"

@@ -26,7 +26,7 @@ function Render-Pdf($htmlName, $pdfName) {
     Write-Host "Created $pdfName"
 }
 
-Render-Pdf "er_diagram.html" "er_diagram.pdf"
-Render-Pdf "algorithm_flowchart.html" "algorithm_flowchart.pdf"
-Render-Pdf "er_plantuml.html" "er_plantuml.pdf"
+Render-Pdf "er_diagram.html" "ER-диаграмма.pdf"
+Render-Pdf "algorithm_flowchart.html" "Блок-схема алгоритма.pdf"
+Render-Pdf "er_plantuml.html" "ER-диаграмма (UML).pdf"
 Write-Host "PDF files generated in $pdfDir"

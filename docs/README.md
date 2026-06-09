@@ -4,11 +4,11 @@
 
 - SQL-скрипт: `docs/sql/init_schema_and_seed.sql`
 - Импорт из CSV: `app/resources/import/`
-- ER-диаграмма: `docs/diagrams/er_mermaid.md`, `docs/pdf/er_diagram.pdf`
+- ER-диаграмма: `docs/diagrams/ER-диаграмма.md`, `docs/диаграммы/ER-диаграмма.pdf`
 
 ## Модуль 2
 
-- Блок-схема: `docs/diagrams/algorithm_flowchart_gost.md`, `docs/pdf/algorithm_flowchart.pdf`
+- Блок-схема: `docs/diagrams/Блок-схема алгоритма.md`, `docs/диаграммы/Блок-схема алгоритма.pdf`
 - Отчёт со скриншотами: `docs/module2_testing_report.docx`
 
 ## Команды
