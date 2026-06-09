@@ -3,21 +3,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Вход в систему</title>
+    <title>Вход в систему — ВелоМаркет</title>
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
     <link rel="stylesheet" href="/static/css/style.css">
 </head>
-<body>
+<body class="login-page">
     <main class="auth-container">
-        <h1>Sport Store</h1>
+        <img src="/static/img/logo.png" alt="Логотип ВелоМаркет" class="company-logo">
+        <h1>ВелоМаркет</h1>
         <h2>Вход в систему</h2>
+        <p class="subtitle">Продажа велосипедов и аксессуаров</p>
         {% if error %}
-            <p class="error-text">{{ error }}</p>
+            <div class="flash flash-error" role="alert">
+                <strong>Ошибка:</strong> {{ error }}
+            </div>
         {% endif %}
         <form method="post" action="/login" class="auth-form">
             <label for="login">Логин</label>
-            <input id="login" name="login" type="text" required>
+            <input id="login" name="login" type="text" required placeholder="Введите логин">
             <label for="password">Пароль</label>
-            <input id="password" name="password" type="password" required>
+            <input id="password" name="password" type="password" required placeholder="Введите пароль">
             <button type="submit">Войти</button>
         </form>
         <a class="guest-link" href="/guest">Продолжить как гость</a>

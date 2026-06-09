@@ -1,0 +1,4 @@
+login;password;full_name;role_name
+client;client123;Иванов Иван Иванович;client
+manager;manager123;Петрова Мария Сергеевна;manager
+admin;admin123;Сидоров Алексей Петрович;admin

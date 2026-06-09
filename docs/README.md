@@ -1,32 +1,30 @@
-# Документы по модулям
+# Документы по модулям ДЭ (ВелоМаркет)
 
-## Что подготовлено
+## Модуль 1
 
-- SQL-скрипт структуры и начальных данных: `docs/sql/init_schema_and_seed.sql`
-- ER-диаграмма Mermaid: `docs/diagrams/er_mermaid.md`
-- ER-диаграмма PlantUML: `docs/diagrams/er_plantuml.puml`
-- Блок-схема алгоритма (Mermaid, ГОСТ-совместимая структура): `docs/diagrams/algorithm_flowchart_gost.md`
+- SQL-скрипт: `docs/sql/init_schema_and_seed.sql`
+- Импорт из CSV: `app/resources/import/`
+- ER-диаграмма: `docs/diagrams/er_mermaid.md`, `docs/pdf/er_diagram.pdf`
 
-## Готовые PDF
+## Модуль 2
 
-- `docs/pdf/er_diagram.pdf`
-- `docs/pdf/er_plantuml.pdf`
-- `docs/pdf/algorithm_flowchart.pdf`
+- Блок-схема: `docs/diagrams/algorithm_flowchart_gost.md`, `docs/pdf/algorithm_flowchart.pdf`
+- Отчёт со скриншотами: `docs/module2_testing_report.docx`
 
-Пересобрать PDF:
+## Команды
 
 ```bash
+poetry install
+poetry run python scripts/generate_assets.py
 make pdfs
+poetry run python scripts/generate_docx.py
+make up
 ```
 
-## Как загрузить SQL в PostgreSQL (через docker compose)
+## Учётные записи
 
-1. Поднять сервисы:
-   - `make up`
-2. Выполнить скрипт в контейнере БД:
-   - `docker exec -i sport_store_db psql -U postgres -d sport_store < docs/sql/init_schema_and_seed.sql`
-
-## Экспорт в PDF
-
-- Mermaid: открыть `.md` в редакторе с поддержкой Mermaid и экспортировать в PDF.
-- PlantUML: сгенерировать диаграмму из `er_plantuml.puml`, затем сохранить как PDF.
+| Логин | Пароль | Роль |
+|-------|--------|------|
+| client | client123 | Клиент |
+| manager | manager123 | Менеджер |
+| admin | admin123 | Администратор |

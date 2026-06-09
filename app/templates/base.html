@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}ВелоМаркет{% endblock %}</title>
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="/static/css/style.css">
+    {% block head_extra %}{% endblock %}
+</head>
+<body>
+    {% if show_header is not defined or show_header %}
+    <header class="top-panel">
+        <div class="header-left">
+            {% block back_button %}{% endblock %}
+            <h1>{% block page_heading %}ВелоМаркет{% endblock %}</h1>
+        </div>
+        <div class="user-info">
+            <span>{{ user_full_name }}</span>
+            <a href="/logout">Выход</a>
+        </div>
+    </header>
+    <nav class="role-nav">
+        <a href="/products">Товары</a>
+        {% if role_name in ["manager", "admin"] %}
+            <a href="/orders">Заказы</a>
+        {% endif %}
+    </nav>
+    {% endif %}
+
+    {% if flashes %}
+    <section class="flash-container">
+        {% for flash in flashes %}
+        <div class="flash flash-{{ flash.category }}" role="alert">
+            <strong>
+                {% if flash.category == "error" %}Ошибка{% elif flash.category == "warning" %}Предупреждение{% else %}Информация{% endif %}:
+            </strong>
+            {{ flash.message }}
+        </div>
+        {% endfor %}
+    </section>
+    {% endif %}
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    {% block scripts %}{% endblock %}
+</body>
+</html>

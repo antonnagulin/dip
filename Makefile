@@ -30,7 +30,7 @@ run:
 	poetry run uvicorn app.main:app --reload
 
 pdfs:
-	bash scripts/generate_pdfs.sh
+	powershell -ExecutionPolicy Bypass -File scripts/generate_pdfs.ps1
 
 sql:
 	docker exec -i sport_store_db psql -U postgres -d sport_store < docs/sql/init_schema_and_seed.sql

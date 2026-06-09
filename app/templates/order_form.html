@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}
+    {% if form_mode == "add" %}Добавление заказа{% else %}Редактирование заказа{% endif %} — ВелоМаркет
+{% endblock %}
+
+{% block page_heading %}
+    {% if form_mode == "add" %}Добавление заказа{% else %}Редактирование заказа{% endif %}
+{% endblock %}
+
+{% block back_button %}
+<a href="/orders" class="btn btn-back">Назад</a>
+{% endblock %}
+
+{% block content %}
+<section class="form-section">
+    <form method="post" action="/orders/save" class="entity-form">
+        <input type="hidden" name="form_mode" value="{{ form_mode }}">
+        {% if form_mode == "edit" %}
+            <input type="hidden" name="order_id" value="{{ order.order_id }}">
+        {% else %}
+            <input type="hidden" name="order_id" value="">
+        {% endif %}
+
+        <label for="order_article">Артикул заказа</label>
+        <input id="order_article" name="order_article" type="text" required value="{{ order.order_article if order else '' }}" {% if form_mode == "edit" %}readonly{% endif %}>
+
+        <label for="status_id">Статус заказа</label>
+        <select id="status_id" name="status_id" required>
+            {% for status in statuses %}
+                <option value="{{ status.status_id }}" {% if order and order.status_id == status.status_id %}selected{% endif %}>
+                    {{ status.status_name }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <label for="pickup_address">Адрес пункта выдачи</label>
+        <input id="pickup_address" name="pickup_address" type="text" required value="{{ order.pickup_address if order else '' }}">
+
+        <label for="customer_id">Клиент</label>
+        <select id="customer_id" name="customer_id" required>
+            {% for customer in customers %}
+                <option value="{{ customer.user_id }}" {% if order and order.customer_id == customer.user_id %}selected{% endif %}>
+                    {{ customer.full_name }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <label for="manager_id">Менеджер</label>
+        <select id="manager_id" name="manager_id">
+            <option value="">Не назначен</option>
+            {% for manager in managers %}
+                <option value="{{ manager.user_id }}" {% if order and order.manager_id == manager.user_id %}selected{% endif %}>
+                    {{ manager.full_name }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <label for="delivery_date">Дата выдачи</label>
+        <input
+            id="delivery_date"
+            name="delivery_date"
+            type="date"
+            value="{{ order.delivery_date.strftime('%Y-%m-%d') if order and order.delivery_date else '' }}"
+        >
+        <p class="hint">Дата заказа заполняется автоматически при создании.</p>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Сохранить</button>
+            <a href="/orders" class="btn btn-secondary">Отмена</a>
+        </div>
+    </form>
+</section>
+{% endblock %}

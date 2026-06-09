@@ -1,36 +1,54 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Список заказов</title>
-    <link rel="stylesheet" href="/static/css/style.css">
-</head>
-<body>
-    <header class="top-panel">
-        <h1>Заказы</h1>
-        <div class="user-info">
-            <span>{{ user_full_name }}</span>
-            <a href="/logout">Выход</a>
-        </div>
-    </header>
-    <nav class="role-nav">
-        <a href="/products">Товары</a>
-        <a href="/orders">Заказы</a>
-        {% if role_name == "admin" %}
-            <a href="/admin">Администрирование</a>
-        {% endif %}
-    </nav>
+{% extends "base.html" %}
+
+{% block title %}Список заказов — ВелоМаркет{% endblock %}
+{% block page_heading %}Список заказов{% endblock %}
+
+{% block content %}
+<section class="orders-page">
+    {% if can_manage %}
+    <div class="toolbar">
+        <a class="btn btn-primary" href="/orders/add">Добавить заказ</a>
+    </div>
+    {% endif %}
+
     <section class="orders-list">
         {% for order in orders %}
-            <article class="order-card">
-                <h3>Заказ №{{ order.order_id }}</h3>
-                <p>Клиент: {{ order.customer.full_name }}</p>
-                <p>Менеджер: {{ order.manager.full_name if order.manager else "Не назначен" }}</p>
-                <p>Дата: {{ order.created_at }}</p>
-                <p>Позиции: {{ order.items|length }}</p>
+            <article
+                class="order-card {% if can_manage %}clickable-card{% endif %}"
+                {% if can_manage %}data-edit-url="/orders/{{ order.order_id }}/edit"{% endif %}
+            >
+                <h3>Заказ {{ order.order_article }}</h3>
+                <p><strong>Статус:</strong> {{ order.status.status_name }}</p>
+                <p><strong>Адрес пункта выдачи:</strong> {{ order.pickup_address }}</p>
+                <p><strong>Клиент:</strong> {{ order.customer.full_name }}</p>
+                <p><strong>Менеджер:</strong> {{ order.manager.full_name if order.manager else "Не назначен" }}</p>
+                <p><strong>Дата заказа:</strong> {{ order.created_at.strftime("%d.%m.%Y") if order.created_at else "—" }}</p>
+                <p><strong>Дата выдачи:</strong> {{ order.delivery_date.strftime("%d.%m.%Y") if order.delivery_date else "—" }}</p>
+                <p><strong>Позиции:</strong> {{ order.items|length }}</p>
+                {% if can_manage %}
+                <form method="post" action="/orders/{{ order.order_id }}/delete" onsubmit="return confirm('Удалить заказ? Это действие нельзя отменить.');">
+                    <button type="submit" class="btn btn-danger">Удалить</button>
+                </form>
+                {% endif %}
             </article>
+        {% else %}
+            <p class="empty-state">Заказы отсутствуют.</p>
         {% endfor %}
     </section>
-</body>
-</html>
+</section>
+{% endblock %}
+
+{% block scripts %}
+{% if can_manage %}
+<script>
+    document.querySelectorAll(".clickable-card[data-edit-url]").forEach((card) => {
+        card.addEventListener("click", (event) => {
+            if (event.target.closest("button, form, a")) {
+                return;
+            }
+            window.location.href = card.dataset.editUrl;
+        });
+    });
+</script>
+{% endif %}
+{% endblock %}

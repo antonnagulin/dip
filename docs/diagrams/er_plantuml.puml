@@ -56,12 +56,22 @@ entity "products" as products {
   stock_quantity : int
 }
 
+entity "order_statuses" as order_statuses {
+  * status_id : int <<PK>>
+  --
+  status_name : varchar <<UK>>
+}
+
 entity "orders" as orders {
   * order_id : int <<PK>>
   --
+  order_article : varchar <<UK>>
+  status_id : int <<FK>>
+  pickup_address : varchar
   customer_id : int <<FK>>
   manager_id : int <<FK>>
   created_at : timestamp
+  delivery_date : timestamp
 }
 
 entity "order_items" as order_items {
@@ -78,6 +88,7 @@ categories ||--o{ products
 manufacturers ||--o{ products
 suppliers ||--o{ products
 units ||--o{ products
+order_statuses ||--o{ orders
 users ||--o{ orders : customer_id
 users ||--o{ orders : manager_id
 orders ||--o{ order_items

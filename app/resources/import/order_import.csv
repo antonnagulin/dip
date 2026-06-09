@@ -1,0 +1,4 @@
+order_article;status_name;pickup_address;customer_login;manager_login;delivery_date
+ORD-2026-001;Новый;г. Москва, ул. Велозаводская, 12;client;manager;
+ORD-2026-002;Готов к выдаче;г. Москва, пр-т Мира, 45;client;manager;2026-06-15
+ORD-2026-003;Выдан;г. Москва, ул. Садовая, 8;client;manager;2026-05-20

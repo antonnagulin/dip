@@ -3,10 +3,27 @@ from sqlalchemy import DateTime
 from sqlalchemy import ForeignKey
 from sqlalchemy import Integer
 from sqlalchemy import Numeric
+from sqlalchemy import String
 from sqlalchemy.orm import relationship
 from sqlalchemy.sql import func
 
 from app.database import Base
+
+
+class OrderStatus(Base):
+
+    __tablename__ = "order_statuses"
+
+    status_id = Column(
+        Integer,
+        primary_key=True
+    )
+
+    status_name = Column(
+        String(100),
+        unique=True,
+        nullable=False
+    )
 
 
 class Order(Base):
@@ -16,6 +33,23 @@ class Order(Base):
     order_id = Column(
         Integer,
         primary_key=True
+    )
+
+    order_article = Column(
+        String(50),
+        unique=True,
+        nullable=False
+    )
+
+    status_id = Column(
+        Integer,
+        ForeignKey("order_statuses.status_id"),
+        nullable=False
+    )
+
+    pickup_address = Column(
+        String(255),
+        nullable=False
     )
 
     customer_id = Column(
@@ -36,6 +70,12 @@ class Order(Base):
         nullable=False
     )
 
+    delivery_date = Column(
+        DateTime(timezone=True),
+        nullable=True
+    )
+
+    status = relationship("OrderStatus")
     customer = relationship(
         "User",
         foreign_keys=[customer_id]

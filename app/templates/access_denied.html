@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}Доступ запрещён — ВелоМаркет{% endblock %}
+{% block page_heading %}Доступ запрещён{% endblock %}
+
+{% block content %}
+<section class="message-page">
+    {% if message %}
+    <div class="flash flash-error" role="alert">
+        <strong>Ошибка:</strong> {{ message }}
+    </div>
+    {% endif %}
+    <p>Для продолжения работы вернитесь на страницу входа или выберите доступный раздел.</p>
+    <a href="/products" class="btn btn-secondary">К товарам</a>
+    <a href="/" class="btn btn-primary">На главную</a>
+</section>
+{% endblock %}

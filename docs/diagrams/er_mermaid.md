@@ -1,10 +1,11 @@
-# ER Diagram (Mermaid)
+# ER-диаграмма — ВелоМаркет
 
 ```mermaid
 erDiagram
     ROLES ||--o{ USERS : has
-    USERS ||--o{ ORDERS : creates
-    USERS ||--o{ ORDERS : manages
+    ORDER_STATUSES ||--o{ ORDERS : has
+    USERS ||--o{ ORDERS : "оформляет"
+    USERS ||--o{ ORDERS : "ведёт"
 
     CATEGORIES ||--o{ PRODUCTS : classifies
     MANUFACTURERS ||--o{ PRODUCTS : makes
@@ -61,11 +62,20 @@ erDiagram
         int stock_quantity
     }
 
+    ORDER_STATUSES {
+        int status_id PK
+        string status_name UK
+    }
+
     ORDERS {
         int order_id PK
+        string order_article UK
+        int status_id FK
+        string pickup_address
         int customer_id FK
         int manager_id FK
         datetime created_at
+        datetime delivery_date
     }
 
     ORDER_ITEMS {

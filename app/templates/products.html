@@ -1,39 +1,50 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Список товаров</title>
-    <link rel="stylesheet" href="/static/css/style.css">
-</head>
-<body>
-    <header class="top-panel">
-        <h1>Список товаров</h1>
-        <div class="user-info">
-            <span>{{ user_full_name }}</span>
-            <a href="/logout">Выход</a>
-        </div>
-    </header>
+{% extends "base.html" %}
 
-    <nav class="role-nav">
-        <a href="/products">Товары</a>
-        {% if role_name in ["manager", "admin"] %}
-            <a href="/orders">Заказы</a>
+{% block title %}Список товаров — ВелоМаркет{% endblock %}
+{% block page_heading %}Список товаров{% endblock %}
+
+{% block content %}
+<section class="products-page">
+    {% if can_filter %}
+    <div class="toolbar">
+        <input
+            id="search-input"
+            type="search"
+            placeholder="Поиск по товарам..."
+            value="{{ search }}"
+            aria-label="Поиск товаров"
+        >
+        <select id="supplier-filter" aria-label="Фильтр по поставщику">
+            <option value="">Все поставщики</option>
+            {% for supplier in suppliers %}
+                <option value="{{ supplier.supplier_id }}" {% if supplier_id == supplier.supplier_id|string %}selected{% endif %}>
+                    {{ supplier.supplier_name }}
+                </option>
+            {% endfor %}
+        </select>
+        <select id="sort-select" aria-label="Сортировка по остатку">
+            <option value="none" {% if sort == "none" %}selected{% endif %}>Без сортировки</option>
+            <option value="asc" {% if sort == "asc" %}selected{% endif %}>Остаток: по возрастанию</option>
+            <option value="desc" {% if sort == "desc" %}selected{% endif %}>Остаток: по убыванию</option>
+        </select>
+        {% if can_manage %}
+            <a class="btn btn-primary" href="/products/add">Добавить товар</a>
         {% endif %}
-        {% if role_name == "admin" %}
-            <a href="/admin">Администрирование</a>
-        {% endif %}
-    </nav>
+    </div>
+    {% endif %}
 
     <section class="products-list">
         {% for product in products %}
             {% set discounted_price = (product.price * (100 - product.discount) / 100) %}
-            <article class="product-card {% if product.stock_quantity == 0 %}no-stock{% elif product.discount > 15 %}big-discount{% endif %}">
+            <article
+                class="product-card {% if product.stock_quantity == 0 %}no-stock{% elif product.discount > 15 %}big-discount{% endif %}"
+                {% if can_manage %}data-edit-url="/products/{{ product.product_id }}/edit"{% endif %}
+            >
                 <div class="photo-area">
                     {% if product.image_path %}
                         <img src="{{ product.image_path }}" alt="{{ product.product_name }}">
                     {% else %}
-                        <div class="placeholder">picture.png</div>
+                        <img src="/static/img/picture.png" alt="Нет фото" class="placeholder-image">
                     {% endif %}
                 </div>
                 <div class="content-area">
@@ -52,9 +63,65 @@
                             <span class="new-price">{{ product.price }} ₽</span>
                         {% endif %}
                     </p>
+                    {% if can_manage %}
+                    <form method="post" action="/products/{{ product.product_id }}/delete" class="delete-form" onsubmit="return confirmDeleteProduct(event);">
+                        <button type="submit" class="btn btn-danger">Удалить</button>
+                    </form>
+                    {% endif %}
                 </div>
             </article>
+        {% else %}
+            <p class="empty-state">Товары не найдены. Измените параметры поиска или фильтрации.</p>
         {% endfor %}
     </section>
-</body>
-</html>
+</section>
+{% endblock %}
+
+{% block scripts %}
+{% if can_filter %}
+<script>
+    const searchInput = document.getElementById("search-input");
+    const supplierFilter = document.getElementById("supplier-filter");
+    const sortSelect = document.getElementById("sort-select");
+
+    function updateProductsPage() {
+        const params = new URLSearchParams();
+        if (searchInput.value.trim()) {
+            params.set("search", searchInput.value.trim());
+        }
+        if (supplierFilter.value) {
+            params.set("supplier_id", supplierFilter.value);
+        }
+        if (sortSelect.value !== "none") {
+            params.set("sort", sortSelect.value);
+        }
+        const query = params.toString();
+        window.location.href = query ? `/products?${query}` : "/products";
+    }
+
+    let searchTimeout;
+    searchInput.addEventListener("input", () => {
+        clearTimeout(searchTimeout);
+        searchTimeout = setTimeout(updateProductsPage, 350);
+    });
+    supplierFilter.addEventListener("change", updateProductsPage);
+    sortSelect.addEventListener("change", updateProductsPage);
+
+    document.querySelectorAll(".product-card[data-edit-url]").forEach((card) => {
+        card.addEventListener("click", (event) => {
+            if (event.target.closest("button, form, a")) {
+                return;
+            }
+            window.location.href = card.dataset.editUrl;
+        });
+        card.style.cursor = "pointer";
+    });
+
+    function confirmDeleteProduct(event) {
+        return confirm(
+            "Вы уверены, что хотите удалить товар? Это действие нельзя отменить."
+        );
+    }
+</script>
+{% endif %}
+{% endblock %}

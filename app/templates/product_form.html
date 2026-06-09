@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+
+{% block title %}
+    {% if form_mode == "add" %}Добавление товара{% else %}Редактирование товара{% endif %} — ВелоМаркет
+{% endblock %}
+
+{% block page_heading %}
+    {% if form_mode == "add" %}Добавление товара{% else %}Редактирование товара{% endif %}
+{% endblock %}
+
+{% block back_button %}
+<a href="/products" class="btn btn-back">Назад</a>
+{% endblock %}
+
+{% block content %}
+<section class="form-section">
+    <form method="post" action="/products/save" enctype="multipart/form-data" class="entity-form">
+        <input type="hidden" name="form_mode" value="{{ form_mode }}">
+        {% if form_mode == "edit" %}
+            <label for="product_id">ID товара</label>
+            <input id="product_id" name="product_id" type="text" value="{{ product.product_id }}" readonly>
+        {% else %}
+            <input type="hidden" name="product_id" value="">
+            <p class="hint">Следующий ID товара: {{ next_product_id }}</p>
+        {% endif %}
+
+        <div class="photo-preview">
+            {% if product and product.image_path %}
+                <img src="{{ product.image_path }}" alt="Фото товара">
+            {% else %}
+                <img src="/static/img/picture.png" alt="Заглушка">
+            {% endif %}
+        </div>
+
+        <label for="image_file">Фото товара</label>
+        <input id="image_file" name="image_file" type="file" accept="image/png,image/jpeg,image/webp">
+        <p class="hint">Изображение будет сохранено в размере 300×200 пикселей.</p>
+
+        <label for="product_name">Наименование товара</label>
+        <input id="product_name" name="product_name" type="text" required value="{{ product.product_name if product else '' }}">
+
+        <label for="category_id">Категория товара</label>
+        <select id="category_id" name="category_id" required>
+            {% for category in categories %}
+                <option value="{{ category.category_id }}" {% if product and product.category_id == category.category_id %}selected{% endif %}>
+                    {{ category.category_name }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <label for="description">Описание товара</label>
+        <textarea id="description" name="description" rows="4">{{ product.description if product else '' }}</textarea>
+
+        <label for="manufacturer_id">Производитель</label>
+        <select id="manufacturer_id" name="manufacturer_id" required>
+            {% for manufacturer in manufacturers %}
+                <option value="{{ manufacturer.manufacturer_id }}" {% if product and product.manufacturer_id == manufacturer.manufacturer_id %}selected{% endif %}>
+                    {{ manufacturer.manufacturer_name }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <label for="supplier_id">Поставщик</label>
+        <select id="supplier_id" name="supplier_id" required>
+            {% for supplier in suppliers %}
+                <option value="{{ supplier.supplier_id }}" {% if product and product.supplier_id == supplier.supplier_id %}selected{% endif %}>
+                    {{ supplier.supplier_name }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <label for="price">Цена</label>
+        <input id="price" name="price" type="number" min="0" step="0.01" required value="{{ product.price if product else '' }}">
+
+        <label for="unit_id">Единица измерения</label>
+        <select id="unit_id" name="unit_id" required>
+            {% for unit in units %}
+                <option value="{{ unit.unit_id }}" {% if product and product.unit_id == unit.unit_id %}selected{% endif %}>
+                    {{ unit.unit_name }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <label for="stock_quantity">Количество на складе</label>
+        <input id="stock_quantity" name="stock_quantity" type="number" min="0" step="1" required value="{{ product.stock_quantity if product else 0 }}">
+
+        <label for="discount">Действующая скидка (%)</label>
+        <input id="discount" name="discount" type="number" min="0" max="100" step="1" required value="{{ product.discount if product else 0 }}">
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Сохранить</button>
+            <a href="/products" class="btn btn-secondary">Отмена</a>
+        </div>
+    </form>
+</section>
+{% endblock %}

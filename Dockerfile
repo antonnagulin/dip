@@ -9,7 +9,7 @@ COPY pyproject.toml poetry.lock ./
 RUN poetry config virtualenvs.create false
 
 RUN poetry install --no-root --no-interaction --no-ansi
-RUN pip install itsdangerous
+RUN pip install itsdangerous pillow
 COPY . .
 
 EXPOSE 8000
